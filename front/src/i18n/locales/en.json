@@ -1,0 +1,87 @@
+{
+  "common": {
+    "appName": "boiler_fullstack",
+    "brandTagline": "React · Rust · axum",
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchTheme": "Switch to {{target}} mode",
+    "themeLight": "light",
+    "themeDark": "dark",
+    "switchLanguage": "Switch language",
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "dashboard": "Dashboard",
+    "loading": "Loading",
+    "unknown": "unknown"
+  },
+  "nav": {
+    "home": "Home",
+    "items": "Items"
+  },
+  "home": {
+    "bodyLead": "React 19, Vite, Tailwind v4, TanStack Query, and axum. Edit the routes under ",
+    "bodyTrail": " to get started."
+  },
+  "items": {
+    "title": "Items"
+  },
+  "dashboard": {
+    "badge": "Protected",
+    "title": "Dashboard",
+    "signedInAs": "Signed in as",
+    "body": "This page is only reachable with a valid session. Reaching it confirms the access token, refresh rotation, and route guard all work end to end."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your account to continue.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "unable": "Unable to sign in.",
+      "footerLead": "Don't have an account?",
+      "footerLink": "Create one"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Register to access the protected dashboard.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "unable": "Unable to create account.",
+      "footerLead": "Already have an account?",
+      "footerLink": "Sign in"
+    }
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "validation": {
+    "emailRequired": "Email is required",
+    "emailTooLong": "Email is too long",
+    "emailInvalid": "Enter a valid email address",
+    "passwordTooShort": "Password must be at least {{min}} characters",
+    "passwordTooLong": "Password is too long"
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred.",
+    "auth": {
+      "invalid_email": "The email address is invalid.",
+      "password_too_short": "Password must be at least 8 characters.",
+      "email_taken": "An account with this email already exists.",
+      "unauthorized": "Invalid credentials or session expired."
+    },
+    "error": {
+      "not_found": "Resource not found.",
+      "internal": "An internal error occurred. Please try again later.",
+      "rate_limited": "Too many requests. Please try again later."
+    }
+  },
+  "errorBoundary": {
+    "title": "Something went wrong"
+  }
+}

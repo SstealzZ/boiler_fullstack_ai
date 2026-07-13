@@ -1,0 +1,87 @@
+{
+  "common": {
+    "appName": "boiler_fullstack",
+    "brandTagline": "React · Rust · axum",
+    "skipToContent": "Aller au contenu",
+    "mainNav": "Principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "switchTheme": "Passer en mode {{target}}",
+    "themeLight": "clair",
+    "themeDark": "sombre",
+    "switchLanguage": "Changer de langue",
+    "signOut": "Se déconnecter",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "dashboard": "Tableau de bord",
+    "loading": "Chargement",
+    "unknown": "inconnu"
+  },
+  "nav": {
+    "home": "Accueil",
+    "items": "Éléments"
+  },
+  "home": {
+    "bodyLead": "React 19, Vite, Tailwind v4, TanStack Query et axum. Modifiez les routes sous ",
+    "bodyTrail": " pour démarrer."
+  },
+  "items": {
+    "title": "Éléments"
+  },
+  "dashboard": {
+    "badge": "Protégé",
+    "title": "Tableau de bord",
+    "signedInAs": "Connecté en tant que",
+    "body": "Cette page n'est accessible qu'avec une session valide. Y parvenir confirme que le jeton d'accès, la rotation du jeton de rafraîchissement et le garde-fou de route fonctionnent de bout en bout."
+  },
+  "auth": {
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous à votre compte pour continuer.",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "unable": "Impossible de se connecter.",
+      "footerLead": "Vous n'avez pas de compte ?",
+      "footerLink": "Créer un compte"
+    },
+    "signUp": {
+      "title": "Créez votre compte",
+      "subtitle": "Inscrivez-vous pour accéder au tableau de bord protégé.",
+      "submit": "Créer un compte",
+      "submitting": "Création du compte…",
+      "unable": "Impossible de créer le compte.",
+      "footerLead": "Vous avez déjà un compte ?",
+      "footerLink": "Se connecter"
+    }
+  },
+  "password": {
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe"
+  },
+  "validation": {
+    "emailRequired": "L'e-mail est obligatoire",
+    "emailTooLong": "L'e-mail est trop long",
+    "emailInvalid": "Saisissez une adresse e-mail valide",
+    "passwordTooShort": "Le mot de passe doit comporter au moins {{min}} caractères",
+    "passwordTooLong": "Le mot de passe est trop long"
+  },
+  "errors": {
+    "unexpected": "Une erreur inattendue s'est produite.",
+    "auth": {
+      "invalid_email": "L'adresse e-mail n'est pas valide.",
+      "password_too_short": "Le mot de passe doit comporter au moins 8 caractères.",
+      "email_taken": "Un compte avec cet e-mail existe déjà.",
+      "unauthorized": "Identifiants invalides ou session expirée."
+    },
+    "error": {
+      "not_found": "Ressource introuvable.",
+      "internal": "Une erreur interne s'est produite. Veuillez réessayer plus tard.",
+      "rate_limited": "Trop de requêtes. Veuillez réessayer plus tard."
+    }
+  },
+  "errorBoundary": {
+    "title": "Une erreur est survenue"
+  }
+}

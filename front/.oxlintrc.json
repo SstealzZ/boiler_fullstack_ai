@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "import"],
+  "env": { "browser": true },
+  "settings": { "react": { "version": "19.0" } },
+  "rules": {
+    "max-lines": ["error", { "max": 400, "skipBlankLines": true, "skipComments": true }],
+    "max-lines-per-function": [
+      "warn",
+      { "max": 40, "skipBlankLines": true, "skipComments": true, "IIFEs": true }
+    ],
+    "no-console": "error",
+    "typescript/no-explicit-any": "warn",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "import/no-duplicates": "warn",
+    "import/newline-after-import": "warn",
+    "import/first": "warn"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.{test,spec}.{ts,tsx}",
+        "src/test/**",
+        "e2e/**",
+        "playwright.config.ts",
+        "vitest.config.ts"
+      ],
+      "rules": {
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["src/lib/logger.ts"],
+      "rules": { "no-console": "off" }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/*
+ * Global base styles, in @layer base so they sit after Tailwind preflight
+ * while remaining overridable by component utilities.
+ */
+
+@layer base {
+  :root {
+    font: 400 1rem/1.6 var(--sans);
+    color: var(--muted);
+    background: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-family: var(--heading);
+    font-size: var(--text-display-sm);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tight);
+    color: var(--foreground);
+    margin: 0 0 1.25rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+    padding: 0.15em 0.4em;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--foreground);
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+}

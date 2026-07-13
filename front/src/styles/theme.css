@@ -1,0 +1,65 @@
+/*
+ * Tailwind v4 wiring + token-to-utility mapping.
+ * Config-less: no tailwind.config.js, no postcss.config.js.
+ */
+
+@import 'tailwindcss';
+
+/* Dark mode driven by the .dark class on <html> (the `dark:` variant). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Themeable tokens: reference the raw variables from tokens.css.
+ * `inline` prevents Tailwind from emitting its own value in :root, so the
+ * generated utility contains var(--x) directly and follows the active theme.
+ */
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --font-sans: var(--sans);
+  --font-heading: var(--heading);
+  --font-mono: var(--mono);
+
+  --shadow-card: var(--shadow);
+
+  --text-display: var(--text-display);
+  --text-display-sm: var(--text-display-sm);
+}
+
+/* Static design tokens (theme-independent): radius scale and motion easings. */
+@theme {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}

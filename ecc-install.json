@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "target": "claude-project",
+  "modules": [
+    "rules-core",
+    "framework-language",
+    "workflow-quality"
+  ]
+}

@@ -1,0 +1,7 @@
+/*
+ * Entrée CSS globale — agrégateur du design system.
+ * Ordre : tokens (vars) → theme (tailwindcss + mapping) → global (base).
+ */
+@import './styles/tokens.css';
+@import './styles/theme.css';
+@import './styles/global.css';

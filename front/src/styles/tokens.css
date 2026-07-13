@@ -1,0 +1,80 @@
+/*
+ * Design tokens — source of truth of the design system.
+ * Raw semantic variables in oklch, redefined under .dark for dark mode.
+ * Exposed as Tailwind utilities via the @theme inline mapping in theme.css.
+ * Direction: Swiss / International — disciplined neutrals, a single restrained
+ * accent, fluid typography, rare and precise motion.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & ink */
+  --bg: oklch(99% 0.002 270);
+  --surface: oklch(96.5% 0.004 270);
+  --foreground: oklch(19% 0.01 270);
+  --muted: oklch(46% 0.012 270);
+  --border: oklch(92% 0.004 270);
+
+  /* Accent — Swiss red, used sparingly: focus, links, active state, brand */
+  --accent: oklch(56% 0.2 27);
+  --accent-soft: oklch(56% 0.2 27 / 0.1);
+  --accent-foreground: oklch(99% 0.002 270);
+
+  /* Semantic */
+  --success: oklch(52% 0.14 150);
+  --warning: oklch(70% 0.15 70);
+  --info: oklch(50% 0.13 240);
+
+  /* States */
+  --ring: var(--accent);
+  --destructive: oklch(54% 0.21 27);
+  --destructive-foreground: oklch(99% 0.002 270);
+
+  /* Elevation */
+  --shadow:
+    0 1px 2px oklch(19% 0.01 270 / 0.04),
+    0 10px 30px -16px oklch(19% 0.01 270 / 0.14);
+
+  /* Typography — single neo-grotesque family, weight carries the hierarchy */
+  --sans: 'Inter Variable', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--sans);
+  --mono: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  /* Fluid type scale — Swiss rhythm, negative tracking on display sizes */
+  --text-display: clamp(2.75rem, 1.4rem + 6vw, 5rem);
+  --text-display-sm: clamp(2rem, 1.3rem + 2.6vw, 3rem);
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.035em;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces & ink */
+  --bg: oklch(17% 0.006 270);
+  --surface: oklch(21% 0.008 270);
+  --foreground: oklch(96% 0.004 260);
+  --muted: oklch(70% 0.012 260);
+  --border: oklch(28% 0.008 270);
+
+  /* Accent — Swiss red, lightened for dark backgrounds */
+  --accent: oklch(68% 0.17 25);
+  --accent-soft: oklch(68% 0.17 25 / 0.16);
+  --accent-foreground: oklch(17% 0.006 270);
+
+  /* Semantic */
+  --success: oklch(68% 0.15 150);
+  --warning: oklch(80% 0.14 70);
+  --info: oklch(70% 0.13 240);
+
+  /* States */
+  --ring: var(--accent);
+  --destructive: oklch(64% 0.2 25);
+  --destructive-foreground: oklch(17% 0.006 270);
+
+  /* Elevation */
+  --shadow:
+    0 1px 2px oklch(0% 0 0 / 0.5),
+    0 10px 30px -16px oklch(0% 0 0 / 0.5);
+}
