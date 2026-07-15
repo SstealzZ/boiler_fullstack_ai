@@ -1,5 +1,6 @@
 #![deny(clippy::print_stdout, clippy::dbg_macro)]
 
+pub mod ai;
 pub mod auth;
 pub mod config;
 pub mod db;
@@ -26,8 +27,11 @@ pub fn app(state: state::AppState) -> Router {
     let limited = middleware::with_auth_rate_limit(
         routes::auth::auth_limited_router().with_state(state.clone()),
     );
-    let router = routes::router().with_state(state).merge(limited);
-    middleware::with_global_layers(router, &cors_origins)
+    let standard = routes::router().with_state(state.clone()).merge(limited);
+    let standard = middleware::with_global_layers(standard, &cors_origins);
+    let ai =
+        middleware::with_streaming_layers(routes::ai::router().with_state(state), &cors_origins);
+    standard.merge(ai)
 }
 
 /// Initialize structured tracing once. Must run before serving requests.
@@ -52,7 +56,16 @@ pub async fn run() -> anyhow::Result<()> {
     let pool = db::connect(&config.database_url).await?;
     sqlx::migrate!("./migrations").run(&pool).await?;
 
-    let state = state::AppState::new(pool, config.cors_origins.clone(), config.jwt_secret.clone());
+    let ai_client = ai::AiClient::new(
+        config.back_ai_url.clone(),
+        config.back_ai_internal_token.clone(),
+    )?;
+    let state = state::AppState::new(
+        pool,
+        config.cors_origins.clone(),
+        config.jwt_secret.clone(),
+        ai_client,
+    );
     let addr = config.socket_addr()?;
 
     let listener = tokio::net::TcpListener::bind(addr).await?;

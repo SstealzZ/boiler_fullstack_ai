@@ -2,6 +2,7 @@
 
 use axum::http::header::SET_COOKIE;
 use axum::http::HeaderMap;
+use back::ai::AiClient;
 use back::state::AppState;
 
 /// JWT signing secret reused across tests; never used outside the test binary.
@@ -14,7 +15,21 @@ pub fn test_state_with_cors(cors_origins: Vec<String>) -> AppState {
     let pool = sqlx::postgres::PgPoolOptions::new()
         .connect_lazy("postgres://test:test@127.0.0.1:1/test")
         .expect("lazy pool must construct");
-    AppState::new(pool, cors_origins, TEST_JWT_SECRET.to_string())
+    AppState::new(
+        pool,
+        cors_origins,
+        TEST_JWT_SECRET.to_string(),
+        test_ai_client(),
+    )
+}
+
+/// Build an `AiClient` pointed at an unused port so proxy routes fail fast in tests.
+fn test_ai_client() -> AiClient {
+    AiClient::new(
+        "http://127.0.0.1:1/".to_string(),
+        "test-internal-token".to_string(),
+    )
+    .expect("ai client must construct")
 }
 
 /// Build an [`AppState`] with no CORS origins (permissive mode).
@@ -42,6 +57,7 @@ pub async fn db_app_with_cors(cors_origins: Vec<String>) -> Option<axum::Router>
         pool,
         cors_origins,
         TEST_JWT_SECRET.to_string(),
+        test_ai_client(),
     )))
 }
 

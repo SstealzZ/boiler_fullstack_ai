@@ -23,6 +23,10 @@ pub mod code {
     pub const PASSWORD_TOO_SHORT: &str = "auth.password_too_short";
     /// The email is already associated with an account.
     pub const EMAIL_TAKEN: &str = "auth.email_taken";
+    /// The internal AI service could not be reached or returned a non-2xx status.
+    pub const UPSTREAM_UNREACHABLE: &str = "error.upstream_unreachable";
+    /// The internal AI service did not respond in time.
+    pub const UPSTREAM_TIMEOUT: &str = "error.upstream_timeout";
 }
 
 /// Application-wide error type for route handlers.
@@ -46,6 +50,9 @@ pub enum AppError {
 
     #[error("internal error")]
     Internal(#[from] anyhow::Error),
+
+    #[error("upstream AI service error")]
+    UpstreamAi { status: StatusCode, code: String },
 }
 
 impl AppError {
@@ -67,12 +74,13 @@ impl AppError {
                 }
             }
             Self::Internal(error) => {
-                tracing::error!(error = ?error, "internal error");
+                tracing::error!(error = %error, "internal error");
                 (
                     StatusCode::INTERNAL_SERVER_ERROR,
                     code::INTERNAL.to_string(),
                 )
             }
+            Self::UpstreamAi { status, code } => (*status, code.clone()),
         }
     }
 }

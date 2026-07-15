@@ -16,6 +16,7 @@ struct AppStateInner {
     cors_origins: Vec<String>,
     jwt_keys: JwtKeys,
     access_ttl: Duration,
+    ai_client: crate::ai::AiClient,
 }
 
 impl AppState {
@@ -26,13 +27,19 @@ impl AppState {
     /// * `pool` - A connected Postgres connection pool.
     /// * `cors_origins` - Allowed CORS origins, consumed by the middleware.
     /// * `jwt_secret` - HMAC secret used to sign and verify access tokens.
-    pub fn new(pool: PgPool, cors_origins: Vec<String>, jwt_secret: String) -> Self {
+    pub fn new(
+        pool: PgPool,
+        cors_origins: Vec<String>,
+        jwt_secret: String,
+        ai_client: crate::ai::AiClient,
+    ) -> Self {
         Self {
             inner: Arc::new(AppStateInner {
                 pool,
                 cors_origins,
                 jwt_keys: JwtKeys::from_secret(jwt_secret.as_bytes()),
                 access_ttl: Duration::seconds(ACCESS_TOKEN_TTL_SECS),
+                ai_client,
             }),
         }
     }
@@ -55,5 +62,10 @@ impl AppState {
     /// Return the access-token lifetime.
     pub fn access_ttl(&self) -> Duration {
         self.inner.access_ttl
+    }
+
+    /// Borrow the internal AI-service HTTP client.
+    pub fn ai_client(&self) -> &crate::ai::AiClient {
+        &self.inner.ai_client
     }
 }

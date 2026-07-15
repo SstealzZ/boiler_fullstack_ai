@@ -38,14 +38,33 @@ const FRAME_ANCESTORS_NONE: HeaderValue = HeaderValue::from_static("frame-ancest
 /// only honored over HTTPS and belongs on the TLS-terminating edge (reverse
 /// proxy / CDN) in front of this API, not on the plain-HTTP origin it serves.
 pub fn with_global_layers(router: Router, cors_origins: &[String]) -> Router {
-    router
+    let router = router
         .layer(TraceLayer::new_for_http())
         .layer(build_cors(cors_origins))
         .layer(CompressionLayer::new())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
             Duration::from_secs(REQUEST_TIMEOUT_SECS),
-        ))
+        ));
+    with_security_headers(router)
+}
+
+/// Attach the global stack minus the request timeout and compression layer.
+///
+/// Long Server-Sent-Events streams must bypass the total-exchange
+/// [`TimeoutLayer`] (which would abort them mid-event) and [`CompressionLayer`]
+/// (which buffers output and defeats real-time push). Tracing, CORS, and the
+/// security headers still apply.
+pub fn with_streaming_layers(router: Router, cors_origins: &[String]) -> Router {
+    let router = router
+        .layer(TraceLayer::new_for_http())
+        .layer(build_cors(cors_origins));
+    with_security_headers(router)
+}
+
+/// Apply the shared set of security response headers.
+fn with_security_headers(router: Router) -> Router {
+    router
         .layer(SetResponseHeaderLayer::overriding(
             HeaderName::from_static("x-content-type-options"),
             NO_SNIFF,

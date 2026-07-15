@@ -8,6 +8,8 @@ const DEFAULT_PORT: u16 = 3000;
 const DEFAULT_DB_HOST: &str = "localhost";
 const DEFAULT_DB_PORT: &str = "5432";
 const DEFAULT_DB_NAME: &str = "postgres";
+/// Default base URL of the internal FastAPI AI service.
+const DEFAULT_BACK_AI_URL: &str = "http://127.0.0.1:8001";
 /// Minimum HMAC secret length, in bytes, for signing JWT access tokens.
 const MIN_JWT_SECRET_LEN: usize = 32;
 
@@ -22,6 +24,8 @@ pub struct Config {
     pub database_url: String,
     pub cors_origins: Vec<String>,
     pub jwt_secret: String,
+    pub back_ai_url: String,
+    pub back_ai_internal_token: String,
 }
 
 impl Config {
@@ -45,6 +49,10 @@ impl Config {
         let cors_origins = parse_cors_origins(env::var("CORS_ORIGINS").ok());
         let jwt_secret =
             validate_jwt_secret(&env::var("JWT_SECRET").context("JWT_SECRET is required")?)?;
+        let back_ai_url =
+            env::var("BACK_AI_URL").unwrap_or_else(|_| DEFAULT_BACK_AI_URL.to_string());
+        let back_ai_internal_token =
+            env::var("BACK_AI_INTERNAL_TOKEN").context("BACK_AI_INTERNAL_TOKEN is required")?;
 
         Ok(Self {
             host,
@@ -52,6 +60,8 @@ impl Config {
             database_url,
             cors_origins,
             jwt_secret,
+            back_ai_url,
+            back_ai_internal_token,
         })
     }
 
