@@ -1,7 +1,8 @@
 # boiler_fullstack
 
-Monorepo: a React/TypeScript/Vite frontend (`front/`) and a Rust/axum backend (`back/`).
-There is no root workspace — run commands from the relevant subdirectory.
+Monorepo: a React/TypeScript/Vite frontend (`front/`), a Rust/axum backend (`back/`), and
+an internal FastAPI AI service (`back_ai/`) that the Rust backend proxies for all AI work
+(HTTP + JSON + SSE). There is no root workspace — run commands from the relevant subdirectory.
 
 ## Project conventions
 
@@ -22,8 +23,9 @@ Authoritative project rules live in [.claude/rules/ecc/common/project-convention
 ## Layout
 
 ```
-front/   React 19 + TypeScript + Vite 8, package manager = Bun, linter = oxlint
-back/    Rust (edition 2021) + axum 0.8 + tokio + SQLx/PostgreSQL, integration tests via tower::ServiceExt
+front/    React 19 + TypeScript + Vite 8, package manager = Bun, linter = oxlint
+back/     Rust (edition 2021) + axum 0.8 + tokio + SQLx/PostgreSQL, integration tests via tower::ServiceExt
+back_ai/  Python 3.12+ FastAPI (async) — internal AI service; OpenAI-compatible completions/embeddings over SSE; proxied by back/
 ```
 
 ## Frontend (`front/`)
@@ -58,9 +60,31 @@ Persistence: PostgreSQL via SQLx; `run()` builds the pool, runs migrations, then
 
 Endpoints: `GET /health` → `200` `{ status: "ok", version, timestamp }`; `GET /api/items` → recent items. All responses use the `ApiResponse<T>` envelope (`{ success, data?, error? }`).
 
+AI proxy: `POST /api/ai/completions` (SSE stream) + `POST /api/ai/completions/sync` + `POST /api/ai/embeddings` + `GET /api/ai/health` (internal liveness, no LLM) — all `AuthUser`-protected, forwarded to `back_ai` via `src/ai/client.rs` (`AiClient`). SSE responses are piped through byte-for-byte (`Body::from_stream`) on a router mounted under `middleware::with_streaming_layers` (no global timeout/compression, which would break long streams). Upstream failures map to `AppError::UpstreamAi` (502 `error.upstream_unreachable` / 504 `error.upstream_timeout`). The dashboard splits the connection check into two independent probes: `GET /api/ai/health` (back to back_ai) and `/api/ai/embeddings` (back_ai to LLM).
+
+## Backend AI (`back_ai/`)
+
+Managed by [uv](https://docs.astral.sh/uv/) (`uv.lock` committed, `.venv` git-ignored; Python pinned via `back_ai/.python-version`). Dev deps live in `[dependency-groups]`, agents in `[project.optional-dependencies]`.
+
+| Task | Command |
+|------|---------|
+| Sync deps (locked) | `uv sync` |
+| Dev server (internal) | `uv run uvicorn back_ai.main:app --reload --port 8001` |
+| Apply migrations | `uv run alembic upgrade head` |
+| Create migration | `uv run alembic revision -m "..." --autogenerate` |
+| Lint + format | `uv run ruff check . && uv run ruff format .` |
+| Type-check | `uv run mypy src` (strict) |
+| Tests (coverage gate 80%) | `uv run pytest` |
+
+FastAPI service owning the AI surface (no product domain by default). App factory `create_app()` + async lifespan in `src/back_ai/main.py`; `src/back_ai/config.py` (`Settings` via pydantic-settings, `BACK_AI_*` + `AI_*` env); `src/back_ai/database.py` (async SQLAlchemy 2.x + asyncpg, dedicated `back_ai` schema); `src/back_ai/logging.py` (loguru + InterceptHandler); `src/back_ai/security.py` (`X-Internal-Auth` gate); `src/back_ai/services/llm.py` (singleton `AsyncOpenAI`, OpenAI-compatible); `src/back_ai/routers/` (completions SSE via `fastapi.sse`, embeddings, health). Alembic async in `alembic/` (`version_table_schema=back_ai`). No raw `print()` (ruff `T20`).
+
+Defaults to local Ollama (zero cloud keys); switch provider via `AI_BASE_URL` + `AI_API_KEY`. Optional `[agents]` extra (langgraph + langgraph-checkpoint-postgres + deepagents) behind the `src/back_ai/agents/` seam — not installed by default.
+
+Env: `BACK_AI_DATABASE_URL`, `BACK_AI_DB_SCHEMA`, `BACK_AI_INTERNAL_TOKEN` (must match `back/`'s `BACK_AI_INTERNAL_TOKEN`), `BACK_AI_HOST`/`PORT`, `AI_BASE_URL`/`AI_API_KEY`/`AI_MODEL`/`AI_EMBEDDING_MODEL`, `LOG_LEVEL`. See `back_ai/.env.example`.
+
 ## Notes
 
-- No root-level package manager; `front/` and `back/` are independent projects.
+- No root-level package manager; `front/`, `back/`, and `back_ai/` are independent projects.
 - ECC onboarding config: `ecc-install.json` (target `claude-project`, modules `rules-core`, `framework-language`, `workflow-quality`). Re-apply with `node ~/.claude/plugins/marketplaces/ecc/scripts/install-apply.js --config ecc-install.json`.
 
 ## Design tooling (Impeccable)

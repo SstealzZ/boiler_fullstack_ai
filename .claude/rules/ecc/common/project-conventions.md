@@ -6,9 +6,12 @@
 > explicitly says so, **overrides** them. **When this file conflicts with a
 > generic ECC rule, this file wins.**
 >
-> Applies to the whole monorepo: `front/` (React + TypeScript + Vite) and
-> `back/` (Rust + axum + tokio). Stack-specific mechanics are mapped at the end
-> of each rule.
+> Applies to the whole monorepo: `front/` (React + TypeScript + Vite),
+> `back/` (Rust + axum + tokio), and `back_ai/` (Python FastAPI AI service).
+> Stack-specific mechanics are mapped at the end of each rule. Python docstrings
+> are Google-style (`"""One-line summary.` then `Args:` / `Returns:` / `Raises:`);
+> its toolchain is ruff (lint + format) + mypy (strict) + pytest (80% gate), and
+> logging goes through loguru — no raw `print()`.
 
 ## 1. Monolithic but modular
 
