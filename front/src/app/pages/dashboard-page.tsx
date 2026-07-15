@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { AiConnectionCard } from '@/components/ai-connection-card'
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/lib/auth-store'
 
@@ -35,6 +36,8 @@ export function DashboardPage() {
           {t('common.signOut')}
         </Button>
       </div>
+
+      <AiConnectionCard />
     </div>
   )
 }

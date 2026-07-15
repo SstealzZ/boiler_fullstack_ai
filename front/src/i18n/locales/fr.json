@@ -32,7 +32,24 @@
     "badge": "Protégé",
     "title": "Tableau de bord",
     "signedInAs": "Connecté en tant que",
-    "body": "Cette page n'est accessible qu'avec une session valide. Y parvenir confirme que le jeton d'accès, la rotation du jeton de rafraîchissement et le garde-fou de route fonctionnent de bout en bout."
+    "body": "Cette page n'est accessible qu'avec une session valide. Y parvenir confirme que le jeton d'accès, la rotation du jeton de rafraîchissement et le garde-fou de route fonctionnent de bout en bout.",
+    "connection": {
+      "badge": "back_ai",
+      "title": "Connexion au service AI",
+      "description": "Vérifie la chaîne AI en deux points indépendamment : le service interne (back -> back_ai), et le fournisseur de modèle (back_ai -> LLM).",
+      "test": "Tester la connexion",
+      "testing": "Test en cours…",
+      "checking": "Vérification",
+      "connected": "Connecté",
+      "unreachable": "Injoignable",
+      "modelLabel": "Modèle",
+      "dims": "{{count}} dims",
+      "latency": "{{ms}} ms",
+      "versionLabel": "Version",
+      "targetLabel": "Cible",
+      "internal": { "label": "back -> back_ai" },
+      "provider": { "label": "back_ai -> LLM" }
+    }
   },
   "auth": {
     "email": "E-mail",
@@ -78,7 +95,9 @@
     "error": {
       "not_found": "Ressource introuvable.",
       "internal": "Une erreur interne s'est produite. Veuillez réessayer plus tard.",
-      "rate_limited": "Trop de requêtes. Veuillez réessayer plus tard."
+      "rate_limited": "Trop de requêtes. Veuillez réessayer plus tard.",
+      "upstream_unreachable": "Le service AI est indisponible. back_ai (et son fournisseur de modèle) est-il démarré ?",
+      "upstream_timeout": "Le service AI a mis trop de temps à répondre."
     }
   },
   "errorBoundary": {

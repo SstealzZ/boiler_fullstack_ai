@@ -32,7 +32,24 @@
     "badge": "Protected",
     "title": "Dashboard",
     "signedInAs": "Signed in as",
-    "body": "This page is only reachable with a valid session. Reaching it confirms the access token, refresh rotation, and route guard all work end to end."
+    "body": "This page is only reachable with a valid session. Reaching it confirms the access token, refresh rotation, and route guard all work end to end.",
+    "connection": {
+      "badge": "back_ai",
+      "title": "AI service connection",
+      "description": "Verifies the AI chain at two points independently: the internal service (back -> back_ai), and the model provider (back_ai -> LLM).",
+      "test": "Test connection",
+      "testing": "Testing…",
+      "checking": "Checking",
+      "connected": "Connected",
+      "unreachable": "Unreachable",
+      "modelLabel": "Model",
+      "dims": "{{count}} dims",
+      "latency": "{{ms}} ms",
+      "versionLabel": "Version",
+      "targetLabel": "Target",
+      "internal": { "label": "back -> back_ai" },
+      "provider": { "label": "back_ai -> LLM" }
+    }
   },
   "auth": {
     "email": "Email",
@@ -78,7 +95,9 @@
     "error": {
       "not_found": "Resource not found.",
       "internal": "An internal error occurred. Please try again later.",
-      "rate_limited": "Too many requests. Please try again later."
+      "rate_limited": "Too many requests. Please try again later.",
+      "upstream_unreachable": "The AI service is unavailable. Is back_ai (and its model provider) running?",
+      "upstream_timeout": "The AI service took too long to respond."
     }
   },
   "errorBoundary": {
