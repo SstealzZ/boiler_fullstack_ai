@@ -25,6 +25,21 @@ Thumbs.db
 logs/
 *.log
 
+# --- Python (back_ai) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+back_ai/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
 # --- Claude Code ---
 # Commit rules/, hooks/, and settings.json (shared conventions + enforcement).
 # Ignore the regenerable ECC plugin runtime (re-apply via ecc-install.json) and

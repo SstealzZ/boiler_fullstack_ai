@@ -91,3 +91,35 @@ jobs:
 
       - name: Tests
         run: cargo test --all-targets
+
+  ai-service:
+    name: AI service (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: back_ai
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: back_ai/uv.lock
+
+      - name: Sync dependencies (locked)
+        run: uv sync --frozen
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Mypy
+        run: uv run mypy src
+
+      - name: Pytest (coverage gate 80%)
+        run: uv run pytest
+
